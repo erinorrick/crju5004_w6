@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 6 Engagement Activity | CRJU 5004</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:#1a2744; --gold:#c8a84b; --gold-lt:#f0dfa0; --slate:#4a5568;
+      --fog:#f4f5f7; --white:#ffffff; --border:#dde1ea;
+      --green:#2d6a4f; --green-lt:#d8f3dc;
+      --red:#9b2335; --red-lt:#fde8ea;
+      --amber:#92400e; --amber-lt:#fef3c7;
+      --teal:#0d6b74; --teal-lt:#d0f0f3;
+      --purple:#5a3e8a; --purple-lt:#ede8f7;
+      --radius:8px;
+    }
+    body { font-family:'DM Sans',sans-serif; background:var(--fog); color:var(--navy); line-height:1.65; }
+    .header-bar { background:var(--gold); height:5px; }
+    header { background:var(--navy); }
+    .header-inner { max-width:900px; margin:0 auto; padding:2.5rem 2rem 2rem; }
+    .course-label { font-family:'DM Mono',monospace; font-size:0.72rem; letter-spacing:0.14em; color:var(--gold-lt); text-transform:uppercase; margin-bottom:0.6rem; }
+    header h1 { font-family:'DM Serif Display',serif; font-size:2rem; font-weight:400; line-height:1.2; color:#fff; margin-bottom:0.4rem; }
+    header h1 span { color:var(--gold); }
+    .header-meta { font-size:0.85rem; color:#aab4cc; margin-top:0.75rem; }
+    .header-meta strong { color:var(--gold-lt); }
+    main { max-width:900px; margin:0 auto; padding:2.5rem 2rem 4rem; }
+    .card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius); padding:2rem; margin-bottom:2rem; }
+    .card h2 { font-family:'DM Serif Display',serif; font-size:1.3rem; font-weight:400; border-bottom:2px solid var(--gold); padding-bottom:0.5rem; margin-bottom:1.25rem; }
+    .card p { font-size:0.95rem; margin-bottom:0.85rem; }
+    .card p:last-child { margin-bottom:0; }
+    .tag { display:inline-block; font-family:'DM Mono',monospace; font-size:0.72rem; letter-spacing:0.06em; padding:0.15rem 0.55rem; border-radius:4px; font-weight:600; }
+    .tag-slo { background:#e8ecf5; color:var(--navy); border:1px solid #c0c9e0; }
+    .tag-time { background:var(--amber-lt); color:var(--amber); border:1px solid #fbbf24; }
+    .info-box { border-radius:var(--radius); padding:1rem 1.25rem; margin-bottom:1rem; font-size:0.9rem; }
+    .info-box.context { background:var(--teal-lt); border-left:4px solid var(--teal); }
+    .info-box.tip { background:var(--amber-lt); border-left:4px solid #d97706; }
+    .info-box.bridge { background:var(--purple-lt); border-left:4px solid var(--purple); }
+    .info-box strong { display:block; margin-bottom:0.3rem; font-size:0.78rem; letter-spacing:0.07em; text-transform:uppercase; }
+    .section { border:1px solid var(--border); border-radius:var(--radius); margin-bottom:2rem; overflow:hidden; }
+    .section-header { background:var(--navy); color:var(--white); padding:0.85rem 1.25rem; display:flex; align-items:center; gap:1rem; }
+    .section-num { background:var(--gold); color:var(--navy); font-family:'DM Mono',monospace; font-size:0.78rem; font-weight:600; padding:0.2rem 0.55rem; border-radius:4px; white-space:nowrap; }
+    .section-header h3 { font-size:0.95rem; font-weight:600; }
+    .section-body { padding:1.5rem; }
+
+    /* Scatterplot grid */
+    .scatter-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin:1rem 0; }
+    @media (max-width:620px) { .scatter-grid { grid-template-columns:1fr; } }
+    .scatter-card { border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--white); }
+    .scatter-label { background:var(--fog); padding:0.55rem 0.85rem; font-family:'DM Mono',monospace; font-size:0.75rem; color:var(--navy); font-weight:600; letter-spacing:0.04em; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+    .scatter-badge { background:var(--navy); color:var(--gold); font-size:0.68rem; padding:0.1rem 0.4rem; border-radius:3px; }
+    .scatter-card svg { display:block; width:100%; }
+
+    /* Stata-style correlation matrix */
+    .stata-block { background:#0f1b2e; border:1px solid #2a3f5c; border-radius:var(--radius); padding:0; margin:1rem 0; overflow:hidden; font-family:'DM Mono',monospace; }
+    .stata-header { background:#162238; color:#7a9fc8; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; padding:0.55rem 1rem; border-bottom:1px solid #2a3f5c; }
+    .stata-body { padding:0.75rem 1rem 1rem; overflow-x:auto; }
+    .stata-table { border-collapse:collapse; font-size:0.78rem; color:#c8d8f0; white-space:nowrap; }
+    .stata-table th { color:#7a9fc8; padding:0.3rem 0.85rem 0.3rem 0; text-align:right; font-weight:400; }
+    .stata-table th.row-h { text-align:left; padding-right:1.25rem; }
+    .stata-table td { padding:0.25rem 0.85rem 0.25rem 0; text-align:right; vertical-align:top; }
+    .stata-table td.var-name { text-align:left; padding-right:1.25rem; color:#a8c8e8; font-weight:600; }
+    .stata-table .r-val { color:#f0dfa0; font-weight:600; }
+    .stata-table .p-val { color:#88c8a0; font-size:0.72rem; }
+    .stata-table .p-ns  { color:#c09898; font-size:0.72rem; }
+    .stata-table .diag  { color:#3a5070; }
+    .stata-note { color:#4a6888; font-size:0.7rem; padding:0 1rem 0.65rem; font-style:italic; }
+
+    /* Correlation strength guide */
+    .r-guide { display:flex; flex-wrap:wrap; gap:0.4rem; margin:0.75rem 0; }
+    .r-chip { font-family:'DM Mono',monospace; font-size:0.75rem; padding:0.2rem 0.65rem; border-radius:99px; border:1.5px solid var(--border); background:var(--white); color:var(--navy); }
+
+    /* Question blocks */
+    .question-block { margin-bottom:1.25rem; }
+    .q-label { display:block; font-size:0.9rem; font-weight:600; color:var(--navy); margin-bottom:0.5rem; }
+    .q-num { display:inline-block; background:var(--navy); color:var(--gold); font-family:'DM Mono',monospace; font-size:0.72rem; padding:0.1rem 0.45rem; border-radius:3px; margin-right:0.4rem; }
+    .radio-group { display:flex; flex-direction:column; gap:0.4rem; margin-bottom:0.4rem; }
+    .radio-group label { display:flex; align-items:flex-start; gap:0.5rem; background:var(--fog); border:1.5px solid var(--border); border-radius:5px; padding:0.45rem 0.85rem; font-size:0.88rem; cursor:pointer; line-height:1.45; }
+    .radio-group label:hover { border-color:var(--navy); }
+    .radio-group label:has(input:checked) { background:#e8ecf5; border-color:var(--navy); }
+    .radio-group input[type="radio"] { accent-color:var(--navy); margin-top:0.22rem; flex-shrink:0; }
+    textarea.response-area { width:100%; font-family:'DM Sans',sans-serif; font-size:0.88rem; border:1.5px solid var(--border); border-radius:var(--radius); padding:0.75rem 1rem; resize:vertical; min-height:90px; color:var(--navy); background:var(--fog); line-height:1.6; }
+    textarea.response-area:focus { outline:2px solid var(--gold); border-color:var(--gold); background:var(--white); }
+    .feedback-msg { display:none; margin-top:0.45rem; font-size:0.83rem; padding:0.5rem 0.85rem; border-radius:5px; line-height:1.55; }
+    .feedback-msg.correct   { background:var(--green-lt); color:var(--green); border-left:3px solid var(--green); }
+    .feedback-msg.incorrect { background:var(--red-lt);   color:var(--red);   border-left:3px solid var(--red); }
+    .btn { font-family:'DM Sans',sans-serif; font-size:0.88rem; font-weight:600; padding:0.6rem 1.4rem; border-radius:5px; border:none; cursor:pointer; transition:opacity 0.15s,transform 0.1s; }
+    .btn:hover { opacity:0.88; } .btn:active { transform:scale(0.98); }
+    .btn-primary { background:var(--navy); color:var(--white); }
+    .btn-gold { background:var(--gold); color:var(--navy); }
+    .btn-sm { font-size:0.8rem; padding:0.4rem 1rem; }
+    .btn-outline { background:transparent; border:2px solid #4a5a80; color:#c8d0e0; }
+    .progress-bar-wrap { background:var(--border); border-radius:99px; height:6px; overflow:hidden; }
+    .progress-bar-fill { background:var(--gold); height:100%; border-radius:99px; transition:width 0.4s ease; width:0%; }
+    .progress-label { font-size:0.8rem; color:var(--slate); font-family:'DM Mono',monospace; }
+    #submission-section { display:none; }
+    .submission-box { background:var(--navy); color:var(--white); border-radius:var(--radius); padding:1.75rem; }
+    .submission-box h2 { font-family:'DM Serif Display',serif; font-size:1.3rem; font-weight:400; border-bottom:2px solid var(--gold); padding-bottom:0.5rem; margin-bottom:1.25rem; color:var(--white); }
+    .submission-box p { font-size:0.9rem; color:#c8d0e0; margin-bottom:0.75rem; }
+    #submission-output { background:#0f1b35; border:1px solid #2d3f6a; border-radius:var(--radius); padding:1.25rem; font-family:'DM Mono',monospace; font-size:0.78rem; color:#a8c0f0; line-height:1.8; white-space:pre-wrap; word-break:break-word; margin:1rem 0; max-height:400px; overflow-y:auto; display:none; }
+    .divider { border:none; border-top:1px solid var(--border); margin:1.25rem 0; }
+    footer { text-align:center; font-size:0.8rem; color:#8899bb; padding:2rem 1rem 3rem; }
+  </style>
+</head>
+<body>
+
+<div class="header-bar"></div>
+<header>
+  <div class="header-inner">
+    <div class="course-label">CRJU 5004 · Statistics for Criminal Justice · Week 6</div>
+    <h1>Engagement Activity: <span>Seeing Relationships — Correlation, Scatterplots, and the Road to Regression</span></h1>
+    <div class="header-meta">
+      <strong>Type:</strong> Guided Data Analysis &amp; Interpretation &nbsp;|&nbsp;
+      <strong>Submission:</strong> Copy summary text into Canvas
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- OVERVIEW -->
+  <div class="card">
+    <h2>Overview &amp; Purpose</h2>
+    <p>Correlation is the bridge between what you have already learned — descriptive statistics and inferential tests — and what is coming next: regression. Before you can interpret a regression model, you need to be fluent in reading the direction, strength, and linearity of bivariate relationships. Scatterplots show you those things visually; Pearson's r and r² quantify them.</p>
+    <p>This activity has three sections. In Section 1 you will read four scatterplots and reason about the patterns you see. In Section 2 you will interpret a correlation matrix drawn from a county-level crime dataset — the same type of data used in Assignment 4. In Section 3 you will work through the key conceptual step that connects correlation to regression: understanding why a significant correlation is not enough, and what regression adds.</p>
+
+    <div class="info-box context">
+      <strong>Dataset Context</strong>
+      Sections 2 and 3 use a county-level crime dataset covering 63 Colorado counties. Variables include <strong>violent_rate</strong> (violent crimes per 100,000 residents), <strong>poverty</strong> (% of residents below poverty line), <strong>unemployment</strong> (% unemployment rate), <strong>police</strong> (sworn officers per 10,000 residents), and <strong>urban</strong> (% of population living in urban areas). This mirrors the dataset structure in Assignment 4.
+    </div>
+
+  <!-- PROGRESS -->
+  <div class="card" style="padding:1.25rem 2rem;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+      <span class="progress-label">Your progress</span>
+      <span class="progress-label" id="progress-text">0 of 3 sections complete</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-bar"></div></div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 1: READING SCATTERPLOTS
+  ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">Section 01</span>
+      <h3>Reading Scatterplots — Direction, Strength, and Linearity</h3>
+    </div>
+    <div class="section-body">
+
+      <p style="font-size:0.92rem; margin-bottom:0.75rem;">The four scatterplots below show different types of bivariate relationships between county-level variables. Examine each one carefully. The regression line (line of best fit) is drawn on each plot.</p>
+
+      <div class="info-box tip">
+        <strong>What to look for in a scatterplot</strong>
+        <span style="font-size:0.88rem; line-height:1.7;">
+          <strong>Direction:</strong> Does the line slope up (positive) or down (negative)?<br>
+          <strong>Strength:</strong> How tightly clustered are the points around the line? Tight = strong; scattered = weak.<br>
+          <strong>Linearity:</strong> Do the points follow a roughly straight line, or is there a curve?
+        </span>
+      </div>
+
+      <!-- Four scatterplots as SVG -->
+      <div class="scatter-grid">
+
+        <!-- Plot A: Strong positive — poverty x violent_rate -->
+        <div class="scatter-card">
+          <div class="scatter-label">
+            <span>Plot A — poverty × violent_rate</span>
+            <span class="scatter-badge">r ≈ +0.71</span>
+          </div>
+          <svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg" aria-label="Scatterplot showing strong positive correlation between poverty rate and violent crime rate">
+            <!-- axes -->
+            <line x1="40" y1="10" x2="40" y2="185" stroke="#4a5568" stroke-width="1.5"/>
+            <line x1="40" y1="185" x2="265" y2="185" stroke="#4a5568" stroke-width="1.5"/>
+            <!-- axis labels -->
+            <text x="150" y="208" font-size="10" text-anchor="middle" fill="#4a5568" font-family="DM Sans,sans-serif">Poverty Rate (%)</text>
+            <text transform="rotate(-90)" x="-98" y="14" font-size="10" fill="#4a5568" font-family="DM Sans,sans-serif">Violent Crime Rate</text>
+            <!-- regression line: strong positive -->
+            <line x1="50" y1="165" x2="258" y2="28" stroke="#c8a84b" stroke-width="2" stroke-dasharray="5,3"/>
+            <!-- data points — strong positive scatter -->
+            <circle cx="55" cy="162" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="62" cy="154" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="70" cy="148" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="78" cy="143" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="85" cy="138" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="92" cy="132" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="100" cy="128" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="108" cy="120" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="115" cy="118" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="122" cy="112" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="130" cy="108" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="137" cy="103" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="145" cy="98" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="152" cy="90" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="160" cy="86" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="168" cy="80" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="175" cy="76" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="182" cy="68" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="190" cy="63" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="198" cy="58" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="205" cy="52" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="212" cy="46" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="220" cy="43" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="228" cy="38" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="235" cy="33" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <!-- slight scatter -->
+            <circle cx="68" cy="155" r="3.5" fill="#1a2744" opacity="0.5"/>
+            <circle cx="120" cy="125" r="3.5" fill="#1a2744" opacity="0.5"/>
+            <circle cx="155" cy="95" r="3.5" fill="#1a2744" opacity="0.5"/>
+            <circle cx="185" cy="72" r="3.5" fill="#1a2744" opacity="0.5"/>
+            <circle cx="215" cy="50" r="3.5" fill="#1a2744" opacity="0.5"/>
+          </svg>
+        </div>
+
+        <!-- Plot B: Moderate negative — police x violent_rate -->
+        <div class="scatter-card">
+          <div class="scatter-label">
+            <span>Plot B — police × violent_rate</span>
+            <span class="scatter-badge">r ≈ −0.38</span>
+          </div>
+          <svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg" aria-label="Scatterplot showing moderate negative correlation between police staffing and violent crime rate">
+            <line x1="40" y1="10" x2="40" y2="185" stroke="#4a5568" stroke-width="1.5"/>
+            <line x1="40" y1="185" x2="265" y2="185" stroke="#4a5568" stroke-width="1.5"/>
+            <text x="150" y="208" font-size="10" text-anchor="middle" fill="#4a5568" font-family="DM Sans,sans-serif">Police (per 10k residents)</text>
+            <text transform="rotate(-90)" x="-98" y="14" font-size="10" fill="#4a5568" font-family="DM Sans,sans-serif">Violent Crime Rate</text>
+            <!-- regression line: moderate negative -->
+            <line x1="50" y1="55" x2="258" y2="155" stroke="#c8a84b" stroke-width="2" stroke-dasharray="5,3"/>
+            <!-- data points — wider scatter around negative slope -->
+            <circle cx="55" cy="45" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="65" cy="70" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="75" cy="40" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="85" cy="80" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="95" cy="60" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="105" cy="90" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="115" cy="75" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="125" cy="100" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="135" cy="65" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="145" cy="110" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="155" cy="88" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="165" cy="120" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="175" cy="105" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="185" cy="130" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="195" cy="115" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="205" cy="140" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="215" cy="125" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="225" cy="150" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="235" cy="135" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="245" cy="160" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <!-- extra scatter -->
+            <circle cx="80" cy="115" r="3.5" fill="#1a2744" opacity="0.45"/>
+            <circle cx="130" cy="42" r="3.5" fill="#1a2744" opacity="0.45"/>
+            <circle cx="175" cy="65" r="3.5" fill="#1a2744" opacity="0.45"/>
+            <circle cx="210" cy="95" r="3.5" fill="#1a2744" opacity="0.45"/>
+          </svg>
+        </div>
+
+        <!-- Plot C: Near-zero — urban x violent_rate -->
+        <div class="scatter-card">
+          <div class="scatter-label">
+            <span>Plot C — urban × violent_rate</span>
+            <span class="scatter-badge">r ≈ +0.08</span>
+          </div>
+          <svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg" aria-label="Scatterplot showing near-zero correlation between urbanicity and violent crime rate">
+            <line x1="40" y1="10" x2="40" y2="185" stroke="#4a5568" stroke-width="1.5"/>
+            <line x1="40" y1="185" x2="265" y2="185" stroke="#4a5568" stroke-width="1.5"/>
+            <text x="150" y="208" font-size="10" text-anchor="middle" fill="#4a5568" font-family="DM Sans,sans-serif">Urban Population (%)</text>
+            <text transform="rotate(-90)" x="-98" y="14" font-size="10" fill="#4a5568" font-family="DM Sans,sans-serif">Violent Crime Rate</text>
+            <!-- nearly flat regression line -->
+            <line x1="50" y1="98" x2="258" y2="92" stroke="#c8a84b" stroke-width="2" stroke-dasharray="5,3"/>
+            <!-- random scatter — no pattern -->
+            <circle cx="55"  cy="45"  r="3.5" fill="#1a2744" opacity="0.6"/>
+            <circle cx="68"  cy="150" r="3.5" fill="#1a2744" opacity="0.6"/>
+            <circle cx="80"  cy="80"  r="3.5" fill="#1a2744" opacity="0.6"/>
+            <circle cx="93"  cy="130" r="3.5" fill="#1a2744" opacity="0.6"/>
+            <circle cx="105" cy="55"  r="3.5" fill="#1a2744" opacity="0.6"/>
+            <circle cx="118" cy="170" r="3.5" fill="#1a2744" opacity="0.6"/>
+            <circle cx="130" cy="35"  r="3.5" fill="#1a2744" opacity="0.6"/>
+            <circle cx="142" cy="115" r="3.5" fill="#1a2744" opacity="0.6"/>
+            <circle cx="155" cy="75"  r="3.5" fill="#1a2744" opacity="0.6"/>
+            <circle cx="168" cy="155" r="3.5" fill="#1a2744" opacity="0.6"/>
+            <circle cx="180" cy="40"  r="3.5" fill="#1a2744" opacity="0.6"/>
+            <circle cx="192" cy="125" r="3.5" fill="#1a2744" opacity="0.6"/>
+            <circle cx="205" cy="90"  r="3.5" fill="#1a2744" opacity="0.6"/>
+            <circle cx="218" cy="165" r="3.5" fill="#1a2744" opacity="0.6"/>
+            <circle cx="230" cy="60"  r="3.5" fill="#1a2744" opacity="0.6"/>
+            <circle cx="242" cy="105" r="3.5" fill="#1a2744" opacity="0.6"/>
+            <circle cx="72"  cy="95"  r="3.5" fill="#1a2744" opacity="0.5"/>
+            <circle cx="115" cy="140" r="3.5" fill="#1a2744" opacity="0.5"/>
+            <circle cx="160" cy="25"  r="3.5" fill="#1a2744" opacity="0.5"/>
+            <circle cx="200" cy="145" r="3.5" fill="#1a2744" opacity="0.5"/>
+          </svg>
+        </div>
+
+        <!-- Plot D: Curvilinear — unemployment x violent_rate with curve -->
+        <div class="scatter-card">
+          <div class="scatter-label">
+            <span>Plot D — unemployment × violent_rate</span>
+            <span class="scatter-badge">r ≈ +0.44</span>
+          </div>
+          <svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg" aria-label="Scatterplot showing a positive but potentially curvilinear relationship between unemployment and violent crime rate">
+            <line x1="40" y1="10" x2="40" y2="185" stroke="#4a5568" stroke-width="1.5"/>
+            <line x1="40" y1="185" x2="265" y2="185" stroke="#4a5568" stroke-width="1.5"/>
+            <text x="150" y="208" font-size="10" text-anchor="middle" fill="#4a5568" font-family="DM Sans,sans-serif">Unemployment Rate (%)</text>
+            <text transform="rotate(-90)" x="-98" y="14" font-size="10" fill="#4a5568" font-family="DM Sans,sans-serif">Violent Crime Rate</text>
+            <!-- straight regression line -->
+            <line x1="50" y1="158" x2="258" y2="48" stroke="#c8a84b" stroke-width="2" stroke-dasharray="5,3"/>
+            <!-- curved path through points suggesting accelerating relationship -->
+            <path d="M 55 168 Q 120 155 160 110 Q 200 65 252 32" fill="none" stroke="#9b2335" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.7"/>
+            <!-- data points following curve -->
+            <circle cx="55"  cy="168" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="68"  cy="162" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="82"  cy="158" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="95"  cy="150" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="108" cy="145" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="120" cy="135" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="132" cy="120" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="145" cy="108" r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="158" cy="92"  r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="170" cy="75"  r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="182" cy="62"  r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="195" cy="48"  r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="208" cy="38"  r="3.5" fill="#1a2744" opacity="0.65"/>
+            <circle cx="220" cy="30"  r="3.5" fill="#1a2744" opacity="0.65"/>
+            <!-- scatter around curve -->
+            <circle cx="72"  cy="172" r="3.5" fill="#1a2744" opacity="0.5"/>
+            <circle cx="115" cy="148" r="3.5" fill="#1a2744" opacity="0.5"/>
+            <circle cx="152" cy="100" r="3.5" fill="#1a2744" opacity="0.5"/>
+            <circle cx="188" cy="55"  r="3.5" fill="#1a2744" opacity="0.5"/>
+            <circle cx="100" cy="160" r="3.5" fill="#1a2744" opacity="0.5"/>
+            <circle cx="165" cy="82"  r="3.5" fill="#1a2744" opacity="0.5"/>
+            <!-- legend for curves -->
+            <line x1="50" y1="198" x2="72" y2="198" stroke="#c8a84b" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="76" y="201" font-size="8.5" fill="#7a8898" font-family="DM Mono,monospace">linear fit</text>
+            <line x1="135" y1="198" x2="157" y2="198" stroke="#9b2335" stroke-width="1.5" stroke-dasharray="2,2"/>
+            <text x="161" y="201" font-size="8.5" fill="#7a8898" font-family="DM Mono,monospace">curved fit</text>
+          </svg>
+        </div>
+
+      </div><!-- end scatter-grid -->
+
+      <!-- Questions on scatterplots -->
+      <div class="question-block" style="margin-top:1.25rem;">
+        <label class="q-label"><span class="q-num">Q1</span> Plot A shows r ≈ +0.71. Which of the following best describes what you see and what it means?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q1" value="a"><span>The points follow a downward slope, meaning counties with higher poverty have lower violent crime rates</span></label>
+          <label><input type="radio" name="q1" value="b"><span>The points follow a tight upward slope — counties with higher poverty rates tend to have higher violent crime rates, and the relationship is strong (points cluster closely around the line)</span></label>
+          <label><input type="radio" name="q1" value="c"><span>The relationship is moderate at best — the wide scatter around the line indicates poverty is only weakly related to crime</span></label>
+          <label><input type="radio" name="q1" value="d"><span>The relationship is positive but non-linear — the curve indicates Pearson's r is not an appropriate measure</span></label>
+        </div>
+        <div class="feedback-msg" id="q1-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q2</span> Compare Plot A (r ≈ +0.71) to Plot B (r ≈ −0.38). What two things differ between these two relationships?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q2" value="a"><span>Direction only — both are equally strong, just one goes up and one goes down</span></label>
+          <label><input type="radio" name="q2" value="b"><span>Strength only — both are positive relationships, but Plot A is much stronger</span></label>
+          <label><input type="radio" name="q2" value="c"><span>Both direction and strength — Plot A is a positive relationship and considerably stronger (points tighter around the line), while Plot B is a negative relationship and more moderate (wider scatter)</span></label>
+          <label><input type="radio" name="q2" value="d"><span>Only the number of data points — more data points makes a relationship appear stronger</span></label>
+        </div>
+        <div class="feedback-msg" id="q2-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q3</span> Plot C shows r ≈ +0.08 and a nearly flat regression line. What does this tell you about the relationship between urbanicity and violent crime rate in this dataset?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q3" value="a"><span>Urban counties always have higher crime — the flat line just means the increase is steady</span></label>
+          <label><input type="radio" name="q3" value="b"><span>There is essentially no linear relationship between the percentage of urban population and the violent crime rate — knowing a county's urbanicity gives you almost no predictive information about its crime rate</span></label>
+          <label><input type="radio" name="q3" value="c"><span>The relationship is strong but non-linear — Pearson's r misses the true pattern</span></label>
+          <label><input type="radio" name="q3" value="d"><span>A near-zero r means the variables are perfectly independent with zero association of any kind</span></label>
+        </div>
+        <div class="feedback-msg" id="q3-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q4</span> Plot D includes two lines — a straight regression line (gold dashes) and a curved fit (red dashes). What is the key analytical concern this plot illustrates?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q4" value="a"><span>The sample size is too small to distinguish a curved from a straight relationship</span></label>
+          <label><input type="radio" name="q4" value="b"><span>A higher r always means a better fit — the curved line can be ignored if r is significant</span></label>
+          <label><input type="radio" name="q4" value="c"><span>Pearson's r measures linear association only — if the true relationship is curvilinear, r will underestimate the actual strength of the association, and a straight regression line may not be the best model for the data</span></label>
+          <label><input type="radio" name="q4" value="d"><span>The two lines indicate the variable has been measured at two different levels of measurement</span></label>
+        </div>
+        <div class="feedback-msg" id="q4-fb"></div>
+      </div>
+
+      <button class="btn btn-primary btn-sm" onclick="markSection(1)">Mark Section 1 Complete</button>
+      <div class="feedback-msg" id="s1-complete-fb" style="display:none; margin-top:0.75rem;"></div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 2: CORRELATION MATRIX
+  ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">Section 02</span>
+      <h3>Reading a Correlation Matrix — Colorado County Crime Data</h3>
+    </div>
+    <div class="section-body">
+
+      <p style="font-size:0.92rem; margin-bottom:1rem;">The Stata output below shows a correlation matrix for the five variables in the county-level crime dataset. Each cell shows Pearson's r on the first line and the two-tailed p-value on the second line. Correlations of 1.000 on the diagonal reflect each variable's perfect correlation with itself.</p>
+
+      <div class="info-box tip">
+        <strong>Strength Guidelines for Pearson's r (approximate)</strong>
+        <div class="r-guide">
+          <span class="r-chip">|r| &lt; .10 — negligible</span>
+          <span class="r-chip">.10–.29 — weak</span>
+          <span class="r-chip">.30–.49 — moderate</span>
+          <span class="r-chip">.50–.69 — strong</span>
+          <span class="r-chip">|r| ≥ .70 — very strong</span>
+        </div>
+        Flag: when r ≥ .70 between two <em>independent</em> variables, suspect multicollinearity.
+      </div>
+
+      <!-- Stata-style correlation matrix -->
+      <div class="stata-block">
+        <div class="stata-header">pwcorr violent_rate poverty unemployment police urban, sig</div>
+        <div class="stata-body">
+          <table class="stata-table">
+            <thead>
+              <tr>
+                <th class="row-h"></th>
+                <th>violent_rate</th>
+                <th>poverty</th>
+                <th>unemployment</th>
+                <th>police</th>
+                <th>urban</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="var-name">violent_rate</td>
+                <td class="diag">1.000<br><span style="color:#3a5070;">—</span></td>
+                <td></td><td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <td class="var-name">poverty</td>
+                <td><span class="r-val">0.714</span><br><span class="p-val">0.000</span></td>
+                <td class="diag">1.000<br><span style="color:#3a5070;">—</span></td>
+                <td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <td class="var-name">unemployment</td>
+                <td><span class="r-val">0.441</span><br><span class="p-val">0.000</span></td>
+                <td><span class="r-val">0.682</span><br><span class="p-val">0.000</span></td>
+                <td class="diag">1.000<br><span style="color:#3a5070;">—</span></td>
+                <td></td><td></td>
+              </tr>
+              <tr>
+                <td class="var-name">police</td>
+                <td><span class="r-val">-0.381</span><br><span class="p-val">0.002</span></td>
+                <td><span class="r-val">-0.298</span><br><span class="p-val">0.018</span></td>
+                <td><span class="r-val">-0.155</span><br><span class="p-ns">0.225</span></td>
+                <td class="diag">1.000<br><span style="color:#3a5070;">—</span></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td class="var-name">urban</td>
+                <td><span class="r-val">0.079</span><br><span class="p-ns">0.540</span></td>
+                <td><span class="r-val">0.034</span><br><span class="p-ns">0.792</span></td>
+                <td><span class="r-val">0.112</span><br><span class="p-ns">0.383</span></td>
+                <td><span class="r-val">0.223</span><br><span class="p-ns">0.080</span></td>
+                <td class="diag">1.000<br><span style="color:#3a5070;">—</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="stata-note">n = 63 counties. Two-tailed p-values shown below each r. Green = significant (p &lt; .05); red = not significant.</div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q5</span> Which variable has the strongest bivariate correlation with the violent crime rate, and how would you characterize the direction and strength of that relationship?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q5" value="a"><span>Unemployment (r = .441) — a strong positive relationship</span></label>
+          <label><input type="radio" name="q5" value="b"><span>Poverty (r = .714) — a very strong positive relationship; counties with higher poverty rates tend to have substantially higher violent crime rates</span></label>
+          <label><input type="radio" name="q5" value="c"><span>Police (r = −.381) — the strongest relationship because it is the only negative one</span></label>
+          <label><input type="radio" name="q5" value="d"><span>Urban (r = .079) — because it is the only variable not statistically significant, indicating a truly independent pattern</span></label>
+        </div>
+        <div class="feedback-msg" id="q5-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q6</span> The correlation between police staffing and violent crime rate is r = −.381, p = .002. A county commissioner reads this and concludes: "More police causes lower crime rates." What is wrong with this conclusion?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q6" value="a"><span>Nothing — a significant negative correlation is sufficient evidence of a causal effect</span></label>
+          <label><input type="radio" name="q6" value="b"><span>The p-value (.002) is too small to be reliable — only values around .05 indicate real relationships</span></label>
+          <label><input type="radio" name="q6" value="c"><span>Correlation does not establish causation. The commissioner has the direction of causality backwards — it is equally plausible that higher-crime counties hire more police in response to crime, not that police presence reduces crime. A regression model that controls for confounders is needed before any causal claim can be made.</span></label>
+          <label><input type="radio" name="q6" value="d"><span>The correlation is too weak (r = −.381) to support any interpretation at all</span></label>
+        </div>
+        <div class="feedback-msg" id="q6-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q7</span> Look at the correlation between poverty and unemployment (r = .682, p &lt; .001). Why is this correlation important to examine before including both variables in a regression model?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q7" value="a"><span>It tells you which of the two variables is more important and should be excluded from the model</span></label>
+          <label><input type="radio" name="q7" value="b"><span>Because r = .682 approaches the .70 threshold for multicollinearity concern, including both variables in the same regression model could inflate standard errors and make it harder to estimate each variable's unique effect on crime — the coefficients may be unstable</span></label>
+          <label><input type="radio" name="q7" value="c"><span>It confirms both variables measure the same underlying concept and should be averaged into one composite score</span></label>
+          <label><input type="radio" name="q7" value="d"><span>A strong correlation between two IVs is always desirable — it increases model efficiency</span></label>
+        </div>
+        <div class="feedback-msg" id="q7-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q8</span> Written response (2–3 sentences): Calculate r² for the poverty–violent_rate correlation (r = .714). Interpret it in plain language: what percentage of variance in county violent crime rates is explained by poverty alone, and what does this tell you about how much work is left for a multivariate model to do?</label>
+        <textarea class="response-area" id="q8-text" placeholder="r² = (.714)² = ... This means that poverty alone explains ...% of the variance in county violent crime rates. The remaining ...% suggests that..."></textarea>
+      </div>
+
+      <button class="btn btn-primary btn-sm" onclick="markSection(2)">Mark Section 2 Complete</button>
+      <div class="feedback-msg" id="s2-complete-fb" style="display:none; margin-top:0.75rem;"></div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 3: BRIDGING TO REGRESSION
+  ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">Section 03</span>
+      <h3>From Correlation to Regression — What Correlation Cannot Tell You</h3>
+    </div>
+    <div class="section-body">
+
+      <p style="font-size:0.92rem; margin-bottom:1rem;">Correlation is a powerful tool, but it has three fundamental limitations that regression is designed to address. This section asks you to reason about each one.</p>
+
+      <div class="info-box bridge">
+        <strong>Three Things Correlation Cannot Do (but Regression Can)</strong>
+        <span style="font-size:0.88rem; line-height:1.8;">
+          1. <strong>Control for confounders.</strong> A bivariate correlation shows the raw association between two variables — but a third variable may be driving both. Regression holds other variables constant.<br>
+          2. <strong>Predict specific values.</strong> Knowing r tells you the direction and strength of a relationship, but not the predicted score on Y for a given X. The regression equation gives you that.<br>
+          3. <strong>Quantify the effect of each variable independently.</strong> In a correlation matrix, every variable is compared one-on-one with every other. Regression estimates partial effects — the contribution of each IV controlling for all the others simultaneously.
+        </span>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q9</span> The correlation between poverty and violent crime rate is r = .714. A researcher controls for unemployment in a regression model and finds that poverty's partial slope is smaller than its bivariate relationship with crime suggested. What does this indicate?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q9" value="a"><span>Poverty is no longer a significant predictor once unemployment is controlled — it should be dropped from the model</span></label>
+          <label><input type="radio" name="q9" value="b"><span>The bivariate correlation between poverty and crime was partly due to the shared relationship both variables have with unemployment — controlling for unemployment isolates poverty's unique contribution, which is smaller than the raw correlation suggested</span></label>
+          <label><input type="radio" name="q9" value="c"><span>The regression model has a bug — multivariate models should always produce larger coefficients than bivariate correlations</span></label>
+          <label><input type="radio" name="q9" value="d"><span>This means unemployment is more important than poverty in predicting crime and poverty should be omitted</span></label>
+        </div>
+        <div class="feedback-msg" id="q9-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q10</span> A correlation matrix shows that police staffing (r = −.381) and unemployment (r = .441) are both significantly correlated with violent crime rate. In a regression model predicting violent crime rate, what additional information would the regression coefficients tell you that the correlations alone cannot?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q10" value="a"><span>Which variable is statistically significant — correlation p-values already tell you significance, so regression adds nothing new</span></label>
+          <label><input type="radio" name="q10" value="b"><span>The expected change in the violent crime rate for a one-unit increase in each variable, holding all other variables in the model constant — the partial effect, not the raw association</span></label>
+          <label><input type="radio" name="q10" value="c"><span>The direction of each relationship — which is already shown by the sign of r in the correlation matrix</span></label>
+          <label><input type="radio" name="q10" value="d"><span>Whether the variables are measured at the correct level of measurement for regression analysis</span></label>
+        </div>
+        <div class="feedback-msg" id="q10-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q11</span> Written response (3–4 sentences): A policy analyst presents a report to the county commission showing that the correlation between the number of community programs and the violent crime rate is r = −.52 (p &lt; .001), concluding that "investing in community programs directly reduces violent crime." Using what you know about the limitations of correlation, write a brief critical response to this claim. What additional analysis would you recommend before the commission funds a major expansion of community programs?</label>
+        <textarea class="response-area" id="q11-text" placeholder="While the correlation is statistically significant, it is important to note that..."></textarea>
+      </div>
+
+      <button class="btn btn-primary btn-sm" onclick="markSection(3)">Mark Section 3 Complete</button>
+      <div class="feedback-msg" id="s3-complete-fb" style="display:none; margin-top:0.75rem;"></div>
+    </div>
+  </div>
+
+
+  <!-- SUBMISSION -->
+  <div id="submission-section">
+    <div class="submission-box">
+      <h2>Generate Your Submission Summary</h2>
+      <p>Click the button below to generate a full summary of your responses. Copy the entire text block and paste it into the Canvas text entry box for this activity.</p>
+      <p style="color:#f0dfa0;"><strong>Completion grade:</strong> Full credit for genuine engagement with all three sections. The written responses in Sections 2 and 3 directly preview the interpretive reasoning you will need in Assignment 4 and Week 7's OLS work.</p>
+      <button class="btn btn-gold" onclick="generateSummary()">Generate Submission Text</button>
+      <div id="submission-output"></div>
+      <div style="text-align:right; display:none;" id="copy-wrap">
+        <button class="btn btn-outline btn-sm" onclick="copyToClipboard()">Copy to Clipboard</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  CRJU 5004 · Statistics for Criminal Justice<br>
+  Week 6 Engagement Activity
+</footer>
+
+<script>
+  const answers = {
+    q1:  { c:'b', ok:'✓ Correct. Plot A shows a strong positive relationship: counties with higher poverty rates tend to have higher violent crime rates, and the data points cluster tightly around the upward-sloping line — consistent with r = .71.', no:'✗ Not quite. The line slopes upward (positive direction) and the points cluster fairly tightly around it (strong relationship). r = +.71 confirms both.' },
+    q2:  { c:'c', ok:'✓ Correct. The two relationships differ in both direction (A is positive, B is negative) and strength (A is considerably stronger — points are tighter around the line in A than in B, where wider scatter reflects a more moderate r of .38).', no:'✗ Not quite. Compare both the slope direction and how scattered the points are around each line. Direction and scatter (strength) both differ.' },
+    q3:  { c:'b', ok:'✓ Correct. An r of .079 is negligible — essentially zero linear association. The nearly flat line and randomly scattered points confirm that knowing a county\'s urbanicity tells you almost nothing about its violent crime rate in this dataset.', no:'✗ Not quite. r ≈ .08 is extremely small — nearly zero. A near-zero r means no meaningful linear relationship exists, not that a nonlinear one does.' },
+    q4:  { c:'c', ok:'✓ Correct. Pearson\'s r only measures the strength of a linear (straight-line) relationship. If the true relationship curves — accelerating or decelerating — r will underestimate the actual association, and a linear regression line will not adequately describe the data pattern. This is why visual inspection of scatterplots before running regression is important.', no:'✗ Not quite. The key issue is linearity. Pearson\'s r assumes a straight-line relationship. When the data follow a curve, r misses the full pattern and the linear model fits poorly.' },
+    q5:  { c:'b', ok:'✓ Correct. Poverty has the largest r in absolute value (r = .714) and the relationship is positive — counties with higher poverty rates have substantially higher violent crime rates. This is the strongest bivariate predictor of violent crime in this dataset.', no:'✗ Not quite. Compare the absolute values of all r values in the violent_rate column. The largest is poverty at r = .714 — a very strong positive association.' },
+    q6:  { c:'c', ok:'✓ Correct. Correlation does not establish causation, and the direction of causality can be reversed. High-crime counties may hire more police in response to crime (reverse causation), or a third variable — like poverty — could drive both high crime and high police staffing. Regression with appropriate controls is needed before causal claims are warranted.', no:'✗ Not quite. A significant correlation tells you an association exists, not that one variable causes the other. The direction of causality is ambiguous here — the relationship could run in either direction.' },
+    q7:  { c:'b', ok:'✓ Correct. r = .682 between poverty and unemployment is close to the .70 multicollinearity threshold. Including both in the same regression model may make it difficult to estimate their independent effects on crime — inflated standard errors and unstable coefficients are the risk. This warrants careful consideration of whether to include both, to combine them, or to prioritize one.', no:'✗ Not quite. When two IVs are highly correlated with each other, including both in a regression model creates multicollinearity — their effects on the DV become hard to separate. The .70 threshold is the practical guide.' },
+    q9:  { c:'b', ok:'✓ Correct. The bivariate r between poverty and crime includes the shared variance that poverty and unemployment have in common. When unemployment is controlled in the regression, that shared portion is attributed to it, leaving only poverty\'s unique contribution — which is smaller. This is exactly why multivariate regression is more informative than a matrix of bivariate correlations.', no:'✗ Not quite. When IVs are correlated with each other, the regression coefficient for each IV isolates its unique effect, removing the variance shared with other IVs. A smaller coefficient than the bivariate r suggested is expected and meaningful.' },
+    q10: { c:'b', ok:'✓ Correct. Regression coefficients tell you the predicted change in Y for a one-unit increase in each X, holding all other variables constant. That is fundamentally different from the raw correlation — it is the partial effect, isolated from the influence of the other predictors.', no:'✗ Not quite. Regression adds the partial slope — how much Y changes per unit of X when all other predictors are held constant. That information is not in the correlation matrix.' },
+  };
+
+  function wireRadios() {
+    Object.keys(answers).forEach(name => {
+      document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+        r.addEventListener('change', function() {
+          const a = answers[name];
+          const fb = document.getElementById(name + '-fb');
+          const ok = this.value === a.c;
+          fb.className = 'feedback-msg ' + (ok ? 'correct' : 'incorrect');
+          fb.textContent = ok ? a.ok : a.no;
+          fb.style.display = 'block';
+        });
+      });
+    });
+  }
+  wireRadios();
+
+  const sectionComplete = {1:false, 2:false, 3:false};
+  function markSection(n) {
+    const writtenMap = {1: null, 2:'q8-text', 3:'q11-text'};
+    const fb_el = document.getElementById(`s${n}-complete-fb`);
+
+    if (n === 1) {
+      const answered = ['q1','q2','q3','q4'].filter(name => document.querySelector(`input[name="${name}"]:checked`)).length;
+      if (answered < 3) {
+        fb_el.className = 'feedback-msg incorrect';
+        fb_el.textContent = 'Please answer at least 3 of the 4 scatterplot questions before marking this section complete.';
+        fb_el.style.display = 'block';
+        return;
+      }
+    } else {
+      const written = document.getElementById(writtenMap[n]).value.trim();
+      if (written.length < 50) {
+        fb_el.className = 'feedback-msg incorrect';
+        fb_el.textContent = 'Please complete the written response before marking this section done.';
+        fb_el.style.display = 'block';
+        return;
+      }
+    }
+
+    sectionComplete[n] = true;
+    fb_el.className = 'feedback-msg correct';
+    fb_el.textContent = `✓ Section ${n} marked complete.`;
+    fb_el.style.display = 'block';
+    const done = Object.values(sectionComplete).filter(Boolean).length;
+    document.getElementById('progress-bar').style.width = Math.round(done/3*100) + '%';
+    document.getElementById('progress-text').textContent = `${done} of 3 sections complete`;
+    if (done >= 1) document.getElementById('submission-section').style.display = 'block';
+  }
+
+  function radio(name) { const el = document.querySelector(`input[name="${name}"]:checked`); return el ? (el.parentElement.querySelector('span')?.textContent?.trim() || el.value) : '[not answered]'; }
+  function txt(id) { const el = document.getElementById(id); return el ? (el.value.trim() || '[not answered]') : '[not answered]'; }
+
+  function generateSummary() {
+    const now = new Date().toLocaleString();
+    let t = `CRJU 5004 — Week 6 Engagement Activity: Seeing Relationships — Correlation, Scatterplots, and the Road to Regression\n`;
+    t += `Submitted: ${now}\n${'='.repeat(65)}\n\n`;
+
+    t += `SECTION 1: Reading Scatterplots\n${'-'.repeat(50)}\n`;
+    t += `Q1 (Plot A — strong positive): ${radio('q1')}\n`;
+    t += `Q2 (Plot A vs B — direction and strength): ${radio('q2')}\n`;
+    t += `Q3 (Plot C — near-zero r): ${radio('q3')}\n`;
+    t += `Q4 (Plot D — linearity concern): ${radio('q4')}\n\n`;
+
+    t += `SECTION 2: Correlation Matrix\n${'-'.repeat(50)}\n`;
+    t += `Q5 (Strongest predictor of violent_rate): ${radio('q5')}\n`;
+    t += `Q6 (Causation limitation): ${radio('q6')}\n`;
+    t += `Q7 (Multicollinearity concern): ${radio('q7')}\n`;
+    t += `Q8 (Written — r² for poverty and variance explained):\n${txt('q8-text')}\n\n`;
+
+    t += `SECTION 3: Bridging to Regression\n${'-'.repeat(50)}\n`;
+    t += `Q9 (Confounding and partial effects): ${radio('q9')}\n`;
+    t += `Q10 (What regression adds over correlation): ${radio('q10')}\n`;
+    t += `Q11 (Written — critical response to causal claim):\n${txt('q11-text')}\n\n`;
+
+    t += `${'='.repeat(65)}\nActivity completed via CRJU 5004 Week 6 interactive activity page.\n`;
+
+    const out = document.getElementById('submission-output');
+    out.textContent = t;
+    out.style.display = 'block';
+    document.getElementById('copy-wrap').style.display = 'block';
+    out.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  function copyToClipboard() {
+    navigator.clipboard.writeText(document.getElementById('submission-output').textContent).then(() => {
+      const btn = document.querySelector('#copy-wrap button');
+      btn.textContent = '✓ Copied!';
+      setTimeout(() => btn.textContent = 'Copy to Clipboard', 2500);
+    }).catch(() => {
+      alert('Auto-copy not available. Select all text above and copy manually (Ctrl+A then Ctrl+C, or Cmd+A then Cmd+C).');
+    });
+  }
+</script>
+
+</body>
+</html>
